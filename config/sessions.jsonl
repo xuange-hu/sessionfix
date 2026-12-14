@@ -1,0 +1,5 @@
+{"sid":"s1","tenant":"acme","event":"start"}
+{"sid":"s1","tenant":"acme","event":"tool","tool":"memory.read","result_tenant":"acme"}
+{"sid":"s1","tenant":"acme","event":"tool","tool":"memory.read","result_tenant":"beta"}
+{"sid":"s1","tenant":"beta","event":"message","text":"hi"}
+{"sid":"s2","event":"tool","tool":"search","result_tenant":""}
