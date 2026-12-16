@@ -34,6 +34,8 @@ def audit_text(text: str, source: str = "sessions.jsonl") -> Report:
             ev = json.loads(raw)
         except (ValueError, TypeError):
             continue
+        if not isinstance(ev, dict):
+            continue
         sid = str(ev.get("sid", ""))
         tenant = str(ev.get("tenant", "") or "")
         if not tenant:
