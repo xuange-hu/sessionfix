@@ -6,20 +6,26 @@
 
 ```bash
 cd sessionfix
-python -m pip install -e .
+python -m pip install "sessionfix @ git+https://github.com/xuange-hu/sessionfix@v1"
 python -m sessionfix --sessions config/sessions.jsonl
 python -m sessionfix --sessions config/sessions.jsonl --format json
 python -m sessionfix --sessions config/sessions.jsonl --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 sessionfix report
-  scanned   : 4
-  findings  : 3
-  [critical  ] SF001 sessions.jsonl:3 cross-tenant memory read
+  scanned   : 5
+  findings  : 4
+  [critical] SF001 sessions.jsonl:3 cross-tenant memory read
              evidence: tenant=acme memory@tenant=beta
+  [high    ] SF003 sessions.jsonl:1 tenant tag changed mid-session
+             evidence: sid=s1 tenants=['acme', 'beta']
+  [high    ] SF002 sessions.jsonl:5 tenant tag missing
+             evidence: sid=s2 tenant=missing
+  [medium  ] SF004 sessions.jsonl:5 unscoped tool result
+             evidence: sid=s2 tool result unscoped
 ```
 
 ## 规则表
