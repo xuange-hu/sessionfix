@@ -1,5 +1,8 @@
 # sessionfix
 
+
+[![ci](https://github.com/xuange-hu/sessionfix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/sessionfix/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/sessionfix/releases/tag/v1)
+
 **多租户 agent 的会话日志里，一次回答引用了另一个租户的文档或 memory？sessionfix 从 session 日志对账 tenant 标签，把串扰钉在具体的消息上。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
